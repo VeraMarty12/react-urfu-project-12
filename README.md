@@ -21,12 +21,50 @@
 
 ## Установка
 
-<!-- Опишите установку: клонирование, зависимости, переменные окружения -->
+Нужен Node.js 22.12 или новее — это требование сервера `@hexlet/chat-server`.
 
 ```bash
 git clone https://github.com/VeraMarty12/react-urfu-project-12.git
 cd react-urfu-project-12
+make install
 ```
+
+`make install` — это `npm ci`; можно вызвать и напрямую.
+
+## Запуск в режиме разработки
+
+Сервер чата (отдаёт собранную статику и API на порту 5001):
+
+```bash
+npx start-server -s ./dist
+```
+
+Dev-сервер Vite с горячей перезагрузкой (порт 5173):
+
+```bash
+npm run dev
+```
+
+Запросы к `/api` и websocket-соединение Vite проксирует на `http://localhost:5001` (см. `vite.config.js`), поэтому фронтенд работает с того же origin, что и в продакшене.
+
+## Сборка и запуск собранного приложения
+
+```bash
+make build   # npm run build → dist
+make start   # npx start-server -s ./dist
+```
+
+## Структура
+
+```text
+index.html        точка входа Vite
+vite.config.js    прокси /api и /socket.io на сервер чата
+Makefile          install / build / start
+src/index.jsx     открывает сокет, зовёт init и монтирует результат
+src/init.jsx      собирает приложение и возвращает готовую разметку
+```
+
+`init` принимает сокет параметром, поэтому тот, кто запускает приложение, может подменить его своим — этим пользуются автоматические проверки.
 
 ## Использование
 

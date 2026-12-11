@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: hexlet-chat
+    runtime: node
+    plan: free
+    region: frankfurt
+    buildCommand: make install && make build
+    startCommand: make start
+    envVars:
+      - key: NODE_VERSION
+        value: 22.12.0
