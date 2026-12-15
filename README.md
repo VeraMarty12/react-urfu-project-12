@@ -27,6 +27,7 @@
 - Socket.IO — real-time обмен сообщениями через websockets
 - React Router — клиентский роутинг
 - i18next и react-i18next — тексты интерфейса вынесены в словарь, локаль по умолчанию — ru
+- @sentry/react + Bugsink — сбор ошибок продакшена (Sentry-совместимый коллектор)
 
 ## Установка
 
@@ -70,7 +71,8 @@ index.html              точка входа Vite
 vite.config.js          прокси /api и /socket.io на сервер чата
 Makefile                install / build / start
 src/index.jsx           открывает сокет, зовёт init и монтирует результат
-src/init.jsx            собирает приложение (MantineProvider + QueryClientProvider + BrowserRouter)
+src/sentry.js           подключение Bugsink через Sentry SDK (DSN проекта, переопределяется VITE_SENTRY_DSN)
+src/init.jsx            собирает приложение (MantineProvider + QueryClientProvider + BrowserRouter) и ловит ошибки отрисовки через Sentry.ErrorBoundary
 src/App.jsx             маршруты: / — чат (только с токеном), /login — вход, /signup — регистрация, * — 404
 src/api/request.js             обёртка над fetch: JSON, Authorization: Bearer <токен>
 src/api/queries.js             запросы TanStack Query: каналы и сообщения
@@ -97,6 +99,12 @@ src/pages/NotFoundPage.jsx  страница 404
 ```
 
 `init` принимает сокет параметром, поэтому тот, кто запускает приложение, может подменить его своим — этим пользуются автоматические проверки.
+
+## Сбор ошибок
+
+Ошибки приложения собирает [Bugsink](https://www.bugsink.com/) — сервис сбора ошибок, совместимый с Sentry SDK. `src/index.jsx` вызывает `initSentry()` из `src/sentry.js` до рендера: подключается `@sentry/react` с DSN проекта, так что необработанные ошибки и отклонённые промисы уходят в Bugsink автоматически. Ошибки отрисовки React перехватывает `Sentry.ErrorBoundary` в `src/init.jsx` и показывает запасной экран «Что-то пошло не так» вместо пустой страницы.
+
+DSN задан в `src/sentry.js` значением по умолчанию; другой DSN (например, своего проекта Sentry) можно передать переменной окружения `VITE_SENTRY_DSN` при сборке. DSN — публичный идентификатор проекта, не секрет.
 
 ## Использование
 
