@@ -19,6 +19,7 @@
 - JavaScript
 - React (хуки)
 - Vite — сборка и dev-сервер
+- oxlint — линтер (конфигурация `.oxlintrc.json`, `npm run lint`)
 - Zustand — состояние интерфейса (кто вошёл, какой канал открыт)
 - TanStack Query — кеш серверных данных (каналы, сообщения)
 - Mantine и @mantine/form — компоненты и формы
@@ -69,16 +70,18 @@ make start   # npx start-server -s ./dist
 ```text
 index.html              точка входа Vite
 vite.config.js          прокси /api и /socket.io на сервер чата
+.oxlintrc.json          конфигурация линтера oxlint
 Makefile                install / build / start
 src/index.jsx           открывает сокет, зовёт init и монтирует результат
 src/sentry.js           подключение Bugsink через Sentry SDK (DSN проекта, переопределяется VITE_SENTRY_DSN)
-src/init.jsx            собирает приложение (MantineProvider + QueryClientProvider + BrowserRouter) и ловит ошибки отрисовки через Sentry.ErrorBoundary
+src/init.jsx            собирает приложение (MantineProvider + QueryClientProvider + BrowserRouter, хранилища Zustand) и ловит ошибки отрисовки через Sentry.ErrorBoundary
 src/App.jsx             маршруты: / — чат (только с токеном), /login — вход, /signup — регистрация, * — 404
 src/api/request.js             обёртка над fetch: JSON, Authorization: Bearer <токен>
 src/api/queries.js             запросы TanStack Query: каналы и сообщения
 src/api/mutations.js           сообщения (useMutation + оптимистичное обновление) и каналы: создание, переименование, удаление
 src/hooks/useChatSocket.js     подписка на события сокета (сообщения и каналы), статус соединения, дозагрузка после реконнекта
 src/components/Header.jsx          общий хедер: ссылка Hexlet Chat на главную и кнопка «Выйти» для вошедших
+src/components/ErrorFallback.jsx   запасной экран при ошибке отрисовки
 src/components/Layout.jsx          каркас страниц без боковой панели (вход, регистрация, 404)
 src/components/ProtectedRoute.jsx  пускает на защищённую страницу только при наличии токена
 src/components/ChannelsList.jsx    список каналов в левой панели: переключение, меню управления, кнопка добавления
