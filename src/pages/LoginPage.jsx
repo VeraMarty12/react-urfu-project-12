@@ -59,14 +59,12 @@ const LoginPage = () => {
         <form onSubmit={form.onSubmit(handleSubmit)}>
           <Stack>
             <TextInput
-              withAsterisk
               label={t('login.username')}
               placeholder={t('login.usernamePlaceholder')}
               autoComplete="username"
               {...form.getInputProps('username')}
             />
             <PasswordInput
-              withAsterisk
               label={t('login.password')}
               placeholder={t('login.passwordPlaceholder')}
               autoComplete="current-password"

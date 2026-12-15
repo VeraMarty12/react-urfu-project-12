@@ -81,21 +81,18 @@ const SignupPage = () => {
         <form onSubmit={form.onSubmit(handleSubmit)}>
           <Stack>
             <TextInput
-              withAsterisk
               label={t('signup.username')}
               placeholder={t('signup.usernamePlaceholder')}
               autoComplete="username"
               {...form.getInputProps('username')}
             />
             <PasswordInput
-              withAsterisk
               label={t('signup.password')}
               placeholder={t('signup.passwordPlaceholder')}
               autoComplete="new-password"
               {...form.getInputProps('password')}
             />
             <PasswordInput
-              withAsterisk
               label={t('signup.passwordConfirm')}
               placeholder={t('signup.passwordConfirmPlaceholder')}
               autoComplete="new-password"
