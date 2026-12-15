@@ -1,7 +1,15 @@
-import { Button, Container, Paper, PasswordInput, Stack, TextInput, Title } from '@mantine/core';
+import { useState } from 'react';
+import { Alert, Button, Container, Paper, PasswordInput, Stack, TextInput, Title } from '@mantine/core';
 import { useForm } from '@mantine/form';
+import { useNavigate } from 'react-router-dom';
+import useAuthStore from '../store/authStore.js';
 
 const LoginPage = () => {
+  const navigate = useNavigate();
+  const setAuth = useAuthStore((state) => state.setAuth);
+  const [error, setError] = useState(null);
+  const [submitting, setSubmitting] = useState(false);
+
   const form = useForm({
     initialValues: {
       username: '',
@@ -9,7 +17,36 @@ const LoginPage = () => {
     },
   });
 
-  const handleSubmit = () => {};
+  const handleSubmit = async ({ username, password }) => {
+    setError(null);
+    setSubmitting(true);
+
+    try {
+      const response = await fetch('/api/v1/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ username, password }),
+      });
+
+      if (response.status === 401) {
+        setError('Ошибка авторизации: неверное имя пользователя или пароль');
+        return;
+      }
+
+      if (!response.ok) {
+        setError('Ошибка авторизации: не удалось войти, попробуйте ещё раз');
+        return;
+      }
+
+      const data = await response.json();
+      setAuth(data.token, data.username ?? username);
+      navigate('/', { replace: true });
+    } catch {
+      setError('Ошибка авторизации: сервер недоступен, попробуйте позже');
+    } finally {
+      setSubmitting(false);
+    }
+  };
 
   return (
     <Container size="xs" py="xl">
@@ -31,7 +68,12 @@ const LoginPage = () => {
               autoComplete="current-password"
               {...form.getInputProps('password')}
             />
-            <Button type="submit">Войти</Button>
+            {error && (
+              <Alert color="red" role="alert">
+                {error}
+              </Alert>
+            )}
+            <Button type="submit" loading={submitting}>Войти</Button>
           </Stack>
         </form>
       </Paper>

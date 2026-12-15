@@ -68,9 +68,11 @@ vite.config.js          прокси /api и /socket.io на сервер чат
 Makefile                install / build / start
 src/index.jsx           открывает сокет, зовёт init и монтирует результат
 src/init.jsx            собирает приложение (MantineProvider + BrowserRouter) и возвращает готовую разметку
-src/App.jsx             маршруты: / — чат, /login — вход, * — 404
+src/App.jsx             маршруты: / — чат (только с токеном), /login — вход, * — 404
+src/components/ProtectedRoute.jsx  пускает на защищённую страницу только при наличии токена
+src/store/authStore.js         хранилище авторизации (Zustand + persist в localStorage)
 src/pages/HomePage.jsx      главная страница
-src/pages/LoginPage.jsx     форма входа (useForm из @mantine/form)
+src/pages/LoginPage.jsx     форма входа: логин через /api/v1/login (useForm из @mantine/form)
 src/pages/NotFoundPage.jsx  страница 404
 ```
 
