@@ -113,7 +113,7 @@ const HomePage = ({ socket }) => {
         >
           <Box px="md" py="sm" style={{ borderBottom: '1px solid var(--mantine-color-gray-3)' }}>
             <Title order={2} size="h4" style={{ overflowWrap: 'anywhere' }}>
-              {currentChannel ? `# ${currentChannel.name}` : t('chat.title')}
+              {currentChannel ? currentChannel.name : t('chat.title')}
             </Title>
           </Box>
 
