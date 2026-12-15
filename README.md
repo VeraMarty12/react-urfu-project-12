@@ -63,11 +63,15 @@ make start   # npx start-server -s ./dist
 ## Структура
 
 ```text
-index.html        точка входа Vite
-vite.config.js    прокси /api и /socket.io на сервер чата
-Makefile          install / build / start
-src/index.jsx     открывает сокет, зовёт init и монтирует результат
-src/init.jsx      собирает приложение и возвращает готовую разметку
+index.html              точка входа Vite
+vite.config.js          прокси /api и /socket.io на сервер чата
+Makefile                install / build / start
+src/index.jsx           открывает сокет, зовёт init и монтирует результат
+src/init.jsx            собирает приложение (MantineProvider + BrowserRouter) и возвращает готовую разметку
+src/App.jsx             маршруты: / — чат, /login — вход, * — 404
+src/pages/HomePage.jsx      главная страница
+src/pages/LoginPage.jsx     форма входа (useForm из @mantine/form)
+src/pages/NotFoundPage.jsx  страница 404
 ```
 
 `init` принимает сокет параметром, поэтому тот, кто запускает приложение, может подменить его своим — этим пользуются автоматические проверки.

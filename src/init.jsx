@@ -1,21 +1,19 @@
-import { StrictMode } from 'react';
+import '@mantine/core/styles.css';
 
-const App = ({ socket }) => (
-  <div>
-    <h1>Hexlet Chat</h1>
-    <p>
-      Приложение запущено. Сокет открыт точкой входа и передан сюда параметром:
-      {' '}
-      {socket !== undefined ? 'ok' : 'нет сокета'}.
-    </p>
-  </div>
-);
+import { StrictMode } from 'react';
+import { MantineProvider } from '@mantine/core';
+import { BrowserRouter } from 'react-router-dom';
+import App from './App.jsx';
 
 // init — единственная точка сборки приложения: сокет приходит снаружи,
 // поэтому тот, кто запускает приложение, может подменить его своим.
 // Этим пользуются автоматические проверки.
 export default async (socket) => (
   <StrictMode>
-    <App socket={socket} />
+    <MantineProvider>
+      <BrowserRouter>
+        <App socket={socket} />
+      </BrowserRouter>
+    </MantineProvider>
   </StrictMode>
 );
