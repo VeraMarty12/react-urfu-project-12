@@ -3,12 +3,14 @@ import {
   Alert, Button, Group, Modal, TextInput,
 } from '@mantine/core';
 import { useForm } from '@mantine/form';
+import { useTranslation } from 'react-i18next';
 import { useRenameChannel } from '../api/mutations.js';
 import validateChannelName from '../utils/validateChannelName.js';
 
 const RenameChannelModal = ({
   opened, onClose, channel, channels,
 }) => {
+  const { t } = useTranslation();
   const renameChannel = useRenameChannel();
   const [error, setError] = useState(null);
 
@@ -35,7 +37,7 @@ const RenameChannelModal = ({
       await renameChannel.mutateAsync({ id: channel.id, name: name.trim() });
       onClose();
     } catch {
-      setError('Не удалось переименовать канал. Проверьте подключение к сети и попробуйте ещё раз.');
+      setError(t('channels.renameModal.error'));
     }
   };
 
@@ -43,14 +45,14 @@ const RenameChannelModal = ({
     <Modal
       opened={opened}
       onClose={handleClose}
-      title="Переименовать канал"
+      title={t('channels.renameModal.title')}
       centered
       closeOnClickOutside={!renameChannel.isPending}
       closeOnEscape={!renameChannel.isPending}
     >
       <form onSubmit={form.onSubmit(handleSubmit)}>
         <TextInput
-          label="Новое имя канала"
+          label={t('channels.renameModal.label')}
           data-autofocus
           onFocus={(event) => event.currentTarget.select()}
           disabled={renameChannel.isPending}
@@ -63,10 +65,10 @@ const RenameChannelModal = ({
         )}
         <Group justify="flex-end" mt="md">
           <Button variant="default" onClick={handleClose} disabled={renameChannel.isPending}>
-            Отмена
+            {t('common.cancel')}
           </Button>
           <Button type="submit" loading={renameChannel.isPending}>
-            Переименовать
+            {t('channels.renameModal.submit')}
           </Button>
         </Group>
       </form>

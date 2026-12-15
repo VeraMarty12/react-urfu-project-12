@@ -3,11 +3,13 @@ import {
   Alert, Button, Group, Modal, TextInput,
 } from '@mantine/core';
 import { useForm } from '@mantine/form';
+import { useTranslation } from 'react-i18next';
 import { useAddChannel } from '../api/mutations.js';
 import useUiStore from '../store/uiStore.js';
 import validateChannelName from '../utils/validateChannelName.js';
 
 const AddChannelModal = ({ opened, onClose, channels }) => {
+  const { t } = useTranslation();
   const addChannel = useAddChannel();
   const setCurrentChannelId = useUiStore((state) => state.setCurrentChannelId);
   const [error, setError] = useState(null);
@@ -37,7 +39,7 @@ const AddChannelModal = ({ opened, onClose, channels }) => {
       setCurrentChannelId(channel.id);
       onClose();
     } catch {
-      setError('Не удалось создать канал. Проверьте подключение к сети и попробуйте ещё раз.');
+      setError(t('channels.createModal.error'));
     }
   };
 
@@ -45,15 +47,15 @@ const AddChannelModal = ({ opened, onClose, channels }) => {
     <Modal
       opened={opened}
       onClose={handleClose}
-      title="Создать канал"
+      title={t('channels.createModal.title')}
       centered
       closeOnClickOutside={!addChannel.isPending}
       closeOnEscape={!addChannel.isPending}
     >
       <form onSubmit={form.onSubmit(handleSubmit)}>
         <TextInput
-          label="Имя канала"
-          placeholder="Например, test channel"
+          label={t('channels.createModal.label')}
+          placeholder={t('channels.createModal.placeholder')}
           data-autofocus
           disabled={addChannel.isPending}
           {...form.getInputProps('name')}
@@ -65,10 +67,10 @@ const AddChannelModal = ({ opened, onClose, channels }) => {
         )}
         <Group justify="flex-end" mt="md">
           <Button variant="default" onClick={handleClose} disabled={addChannel.isPending}>
-            Отмена
+            {t('common.cancel')}
           </Button>
           <Button type="submit" loading={addChannel.isPending}>
-            Создать
+            {t('channels.createModal.submit')}
           </Button>
         </Group>
       </form>

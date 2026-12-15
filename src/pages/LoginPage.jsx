@@ -3,10 +3,12 @@ import {
   Alert, Anchor, Button, Container, Paper, PasswordInput, Stack, Text, TextInput, Title,
 } from '@mantine/core';
 import { useForm } from '@mantine/form';
+import { useTranslation } from 'react-i18next';
 import { Link, useNavigate } from 'react-router-dom';
 import useAuthStore from '../store/authStore.js';
 
 const LoginPage = () => {
+  const { t } = useTranslation();
   const navigate = useNavigate();
   const setAuth = useAuthStore((state) => state.setAuth);
   const [error, setError] = useState(null);
@@ -31,12 +33,12 @@ const LoginPage = () => {
       });
 
       if (response.status === 401) {
-        setError('Ошибка авторизации: неверное имя пользователя или пароль');
+        setError(t('login.errors.invalidCredentials'));
         return;
       }
 
       if (!response.ok) {
-        setError('Ошибка авторизации: не удалось войти, попробуйте ещё раз');
+        setError(t('login.errors.failed'));
         return;
       }
 
@@ -44,7 +46,7 @@ const LoginPage = () => {
       setAuth(data.token, data.username ?? username);
       navigate('/', { replace: true });
     } catch {
-      setError('Ошибка авторизации: сервер недоступен, попробуйте позже');
+      setError(t('login.errors.serverUnavailable'));
     } finally {
       setSubmitting(false);
     }
@@ -53,20 +55,20 @@ const LoginPage = () => {
   return (
     <Container size="xs" py="xl">
       <Paper withBorder shadow="sm" radius="md" p="lg">
-        <Title order={1} size="h2" mb="lg">Вход в чат</Title>
+        <Title order={1} size="h2" mb="lg">{t('login.title')}</Title>
         <form onSubmit={form.onSubmit(handleSubmit)}>
           <Stack>
             <TextInput
               withAsterisk
-              label="Имя пользователя"
-              placeholder="Введите имя пользователя"
+              label={t('login.username')}
+              placeholder={t('login.usernamePlaceholder')}
               autoComplete="username"
               {...form.getInputProps('username')}
             />
             <PasswordInput
               withAsterisk
-              label="Пароль"
-              placeholder="Введите пароль"
+              label={t('login.password')}
+              placeholder={t('login.passwordPlaceholder')}
               autoComplete="current-password"
               {...form.getInputProps('password')}
             />
@@ -75,11 +77,11 @@ const LoginPage = () => {
                 {error}
               </Alert>
             )}
-            <Button type="submit" loading={submitting}>Войти</Button>
+            <Button type="submit" loading={submitting}>{t('login.submit')}</Button>
             <Text size="sm" ta="center">
-              Нет аккаунта?
+              {t('login.noAccount')}
               {' '}
-              <Anchor component={Link} to="/signup">Регистрация</Anchor>
+              <Anchor component={Link} to="/signup">{t('login.signupLink')}</Anchor>
             </Text>
           </Stack>
         </form>

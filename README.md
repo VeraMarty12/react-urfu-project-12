@@ -24,6 +24,7 @@
 - Mantine и @mantine/form — компоненты и формы
 - Socket.IO — real-time обмен сообщениями через websockets
 - React Router — клиентский роутинг
+- i18next и react-i18next — тексты интерфейса вынесены в словарь, локаль по умолчанию — ru
 
 ## Установка
 
@@ -81,6 +82,8 @@ src/components/AddChannelModal.jsx     модальное окно создан�
 src/components/RenameChannelModal.jsx  модальное окно переименования канала
 src/components/RemoveChannelModal.jsx  модальное окно подтверждения удаления канала
 src/utils/validateChannelName.js  правила имени канала: от 3 до 20 символов, без повторов
+src/i18n/index.js              настройка i18next: ресурсы, локаль по умолчанию ru
+src/i18n/locales/ru.js         словарь русских текстов интерфейса
 src/store/authStore.js         хранилище авторизации (Zustand + persist в localStorage)
 src/store/uiStore.js           состояние интерфейса: текущий канал (Zustand)
 src/pages/HomePage.jsx      чат: панель каналов, сообщения текущего канала, форма ввода

@@ -1,11 +1,13 @@
 import { Anchor, Box, Button } from '@mantine/core';
 import { useQueryClient } from '@tanstack/react-query';
+import { useTranslation } from 'react-i18next';
 import { Link, useNavigate } from 'react-router-dom';
 import useAuthStore from '../store/authStore.js';
 
 // Общий хедер приложения: ссылка на главную и кнопка выхода
 // её видят только авторизованные пользователи.
 const Header = () => {
+  const { t } = useTranslation();
   const token = useAuthStore((state) => state.token);
   const logout = useAuthStore((state) => state.logout);
   const queryClient = useQueryClient();
@@ -37,11 +39,11 @@ const Header = () => {
         fw={700}
         fz="h3"
       >
-        Hexlet Chat
+        {t('header.mainLink')}
       </Anchor>
       {token && (
         <Button variant="subtle" size="compact-md" onClick={handleLogout}>
-          Выйти
+          {t('header.logout')}
         </Button>
       )}
     </Box>

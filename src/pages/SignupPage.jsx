@@ -3,10 +3,12 @@ import {
   Alert, Anchor, Button, Container, Paper, PasswordInput, Stack, Text, TextInput, Title,
 } from '@mantine/core';
 import { useForm } from '@mantine/form';
+import { useTranslation } from 'react-i18next';
 import { Link, useNavigate } from 'react-router-dom';
 import useAuthStore from '../store/authStore.js';
 
 const SignupPage = () => {
+  const { t } = useTranslation();
   const navigate = useNavigate();
   const setAuth = useAuthStore((state) => state.setAuth);
   const [error, setError] = useState(null);
@@ -22,28 +24,28 @@ const SignupPage = () => {
       username: (value) => {
         const name = value.trim();
         if (!name) {
-          return 'Имя пользователя обязательно';
+          return t('signup.validation.usernameRequired');
         }
         if (name.length < 3 || name.length > 20) {
-          return 'От 3 до 20 символов';
+          return t('signup.validation.usernameLength');
         }
         return null;
       },
       password: (value) => {
         if (!value) {
-          return 'Пароль обязателен';
+          return t('signup.validation.passwordRequired');
         }
         if (value.length < 6) {
-          return 'Пароль должен содержать не менее 6 символов';
+          return t('signup.validation.passwordLength');
         }
         return null;
       },
       passwordConfirm: (value, values) => {
         if (!value) {
-          return 'Подтвердите пароль';
+          return t('signup.validation.passwordConfirmRequired');
         }
         if (value !== values.password) {
-          return 'Пароли не совпадают';
+          return t('signup.validation.passwordMismatch');
         }
         return null;
       },
@@ -62,12 +64,12 @@ const SignupPage = () => {
       });
 
       if (response.status === 409) {
-        setError('Пользователь с таким именем уже существует');
+        setError(t('signup.errors.userExists'));
         return;
       }
 
       if (!response.ok) {
-        setError('Не удалось зарегистрироваться, попробуйте ещё раз');
+        setError(t('signup.errors.failed'));
         return;
       }
 
@@ -75,7 +77,7 @@ const SignupPage = () => {
       setAuth(data.token, data.username ?? username.trim());
       navigate('/', { replace: true });
     } catch {
-      setError('Сервер недоступен, попробуйте позже');
+      setError(t('signup.errors.serverUnavailable'));
     } finally {
       setSubmitting(false);
     }
@@ -84,27 +86,27 @@ const SignupPage = () => {
   return (
     <Container size="xs" py="xl">
       <Paper withBorder shadow="sm" radius="md" p="lg">
-        <Title order={1} size="h2" mb="lg">Регистрация</Title>
+        <Title order={1} size="h2" mb="lg">{t('signup.title')}</Title>
         <form onSubmit={form.onSubmit(handleSubmit)}>
           <Stack>
             <TextInput
               withAsterisk
-              label="Имя пользователя"
-              placeholder="Введите имя пользователя"
+              label={t('signup.username')}
+              placeholder={t('signup.usernamePlaceholder')}
               autoComplete="username"
               {...form.getInputProps('username')}
             />
             <PasswordInput
               withAsterisk
-              label="Пароль"
-              placeholder="Введите пароль"
+              label={t('signup.password')}
+              placeholder={t('signup.passwordPlaceholder')}
               autoComplete="new-password"
               {...form.getInputProps('password')}
             />
             <PasswordInput
               withAsterisk
-              label="Подтверждение пароля"
-              placeholder="Повторите пароль"
+              label={t('signup.passwordConfirm')}
+              placeholder={t('signup.passwordConfirmPlaceholder')}
               autoComplete="new-password"
               {...form.getInputProps('passwordConfirm')}
             />
@@ -113,11 +115,11 @@ const SignupPage = () => {
                 {error}
               </Alert>
             )}
-            <Button type="submit" loading={submitting}>Зарегистрироваться</Button>
+            <Button type="submit" loading={submitting}>{t('signup.submit')}</Button>
             <Text size="sm" ta="center">
-              Уже есть аккаунт?
+              {t('signup.hasAccount')}
               {' '}
-              <Anchor component={Link} to="/login">Войти</Anchor>
+              <Anchor component={Link} to="/login">{t('signup.loginLink')}</Anchor>
             </Text>
           </Stack>
         </form>

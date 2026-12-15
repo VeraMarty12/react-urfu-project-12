@@ -2,9 +2,11 @@ import { useState } from 'react';
 import {
   Alert, Button, Group, Modal, Text,
 } from '@mantine/core';
+import { Trans, useTranslation } from 'react-i18next';
 import { useRemoveChannel } from '../api/mutations.js';
 
 const RemoveChannelModal = ({ opened, onClose, channel }) => {
+  const { t } = useTranslation();
   const removeChannel = useRemoveChannel();
   const [error, setError] = useState(null);
 
@@ -23,7 +25,7 @@ const RemoveChannelModal = ({ opened, onClose, channel }) => {
       await removeChannel.mutateAsync({ id: channel.id });
       onClose();
     } catch {
-      setError('Не удалось удалить канал. Проверьте подключение к сети и попробуйте ещё раз.');
+      setError(t('channels.removeModal.error'));
     }
   };
 
@@ -31,17 +33,18 @@ const RemoveChannelModal = ({ opened, onClose, channel }) => {
     <Modal
       opened={opened}
       onClose={handleClose}
-      title="Удалить канал"
+      title={t('channels.removeModal.title')}
       centered
       closeOnClickOutside={!removeChannel.isPending}
       closeOnEscape={!removeChannel.isPending}
     >
       <form onSubmit={handleSubmit}>
         <Text style={{ overflowWrap: 'anywhere' }}>
-          Вы уверены, что хотите удалить канал
-          {' '}
-          <b>{`# ${channel.name}`}</b>
-          ? Все его сообщения тоже будут удалены.
+          <Trans
+            i18nKey="channels.removeModal.confirm"
+            values={{ name: `# ${channel.name}` }}
+            components={{ bold: <b /> }}
+          />
         </Text>
         {error && (
           <Alert color="red" role="alert" mt="sm">
@@ -50,10 +53,10 @@ const RemoveChannelModal = ({ opened, onClose, channel }) => {
         )}
         <Group justify="flex-end" mt="md">
           <Button variant="default" onClick={handleClose} disabled={removeChannel.isPending}>
-            Отмена
+            {t('common.cancel')}
           </Button>
           <Button type="submit" color="red" loading={removeChannel.isPending}>
-            Удалить
+            {t('channels.removeModal.submit')}
           </Button>
         </Group>
       </form>

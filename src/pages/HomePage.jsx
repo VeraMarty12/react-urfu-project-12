@@ -13,6 +13,7 @@ import {
   Title,
 } from '@mantine/core';
 import { useForm } from '@mantine/form';
+import { useTranslation } from 'react-i18next';
 import { useChannelsQuery, useMessagesQuery } from '../api/queries.js';
 import { useSendMessage } from '../api/mutations.js';
 import ChannelsList from '../components/ChannelsList.jsx';
@@ -21,6 +22,7 @@ import useChatSocket from '../hooks/useChatSocket.js';
 import useUiStore from '../store/uiStore.js';
 
 const HomePage = ({ socket }) => {
+  const { t } = useTranslation();
   const {
     data: channels = [],
     isLoading: channelsLoading,
@@ -75,7 +77,7 @@ const HomePage = ({ socket }) => {
       await sendMessage.mutateAsync({ body: text, channelId: currentChannelId });
       form.setFieldValue('body', '');
     } catch {
-      setSendError('Не удалось отправить сообщение. Проверьте подключение к сети и попробуйте ещё раз.');
+      setSendError(t('chat.sendError'));
     }
   };
 
@@ -108,7 +110,7 @@ const HomePage = ({ socket }) => {
         >
           <Box px="md" py="sm" style={{ borderBottom: '1px solid var(--mantine-color-gray-3)' }}>
             <Title order={2} size="h4" style={{ overflowWrap: 'anywhere' }}>
-              {currentChannel ? `# ${currentChannel.name}` : 'Чат'}
+              {currentChannel ? `# ${currentChannel.name}` : t('chat.title')}
             </Title>
           </Box>
 
@@ -119,10 +121,10 @@ const HomePage = ({ socket }) => {
               </Center>
             )}
             {messagesError && (
-              <Text c="red">Не удалось загрузить сообщения</Text>
+              <Text c="red">{t('chat.loadError')}</Text>
             )}
             {!messagesLoading && !messagesError && currentMessages.length === 0 && (
-              <Text c="dimmed">Сообщений пока нет</Text>
+              <Text c="dimmed">{t('chat.empty')}</Text>
             )}
             <Stack gap="sm">
               {currentMessages.map((message) => (
@@ -137,7 +139,7 @@ const HomePage = ({ socket }) => {
                   {' '}
                   <Text component="span" style={{ whiteSpace: 'pre-wrap' }}>{message.body}</Text>
                   {message.pending && (
-                    <Text component="span" size="xs" c="dimmed" ml={6}>(отправляется…)</Text>
+                    <Text component="span" size="xs" c="dimmed" ml={6}>{t('chat.sending')}</Text>
                   )}
                 </Box>
               ))}
@@ -148,7 +150,7 @@ const HomePage = ({ socket }) => {
           {!isSocketConnected && (
             <Box px="md" pb="sm">
               <Alert color="yellow" role="status">
-                Соединение потеряно. Сообщения других пользователей могут не приходить, пока связь не восстановится.
+                {t('chat.disconnected')}
               </Alert>
             </Box>
           )}
@@ -163,12 +165,12 @@ const HomePage = ({ socket }) => {
               <Group gap="sm" align="flex-end">
                 <TextInput
                   style={{ flex: 1, minWidth: 0 }}
-                  placeholder="Введите сообщение"
-                  aria-label="Новое сообщение"
+                  placeholder={t('chat.inputPlaceholder')}
+                  aria-label={t('chat.inputLabel')}
                   disabled={sendMessage.isPending}
                   {...form.getInputProps('body')}
                 />
-                <Button type="submit" loading={sendMessage.isPending}>Отправить</Button>
+                <Button type="submit" loading={sendMessage.isPending}>{t('chat.send')}</Button>
               </Group>
             </form>
           </Box>

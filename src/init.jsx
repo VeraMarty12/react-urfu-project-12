@@ -1,5 +1,6 @@
 import '@mantine/core/styles.css';
 
+import './i18n/index.js';
 import { StrictMode } from 'react';
 import { MantineProvider } from '@mantine/core';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
