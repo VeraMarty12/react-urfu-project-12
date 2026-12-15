@@ -16,6 +16,7 @@ import { useForm } from '@mantine/form';
 import { useChannelsQuery, useMessagesQuery } from '../api/queries.js';
 import { useSendMessage } from '../api/mutations.js';
 import ChannelsList from '../components/ChannelsList.jsx';
+import Header from '../components/Header.jsx';
 import useChatSocket from '../hooks/useChatSocket.js';
 import useUiStore from '../store/uiStore.js';
 
@@ -81,9 +82,7 @@ const HomePage = ({ socket }) => {
   return (
     <AppShell header={{ height: 56 }} navbar={{ width: 260, breakpoint: 'sm' }} padding={0}>
       <AppShell.Header>
-        <Group h="100%" px="md">
-          <Title order={1} size="h3">Hexlet Chat</Title>
-        </Group>
+        <Header />
       </AppShell.Header>
 
       <AppShell.Navbar
