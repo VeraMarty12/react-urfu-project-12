@@ -5,7 +5,7 @@ import {
 import { useForm } from '@mantine/form';
 import { useTranslation } from 'react-i18next';
 import { useAddChannel } from '../api/mutations.js';
-import useUiStore from '../store/uiStore.js';
+import { useUiStore } from '../store/uiStore.js';
 import validateChannelName from '../utils/validateChannelName.js';
 import censorText from '../utils/profanity.js';
 

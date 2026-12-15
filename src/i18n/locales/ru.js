@@ -20,7 +20,7 @@ const ru = {
   },
   login: {
     title: 'Вход в чат',
-    username: 'Имя пользователя',
+    username: 'Ваш ник',
     usernamePlaceholder: 'Введите имя пользователя',
     password: 'Пароль',
     passwordPlaceholder: 'Введите пароль',
@@ -28,7 +28,7 @@ const ru = {
     noAccount: 'Нет аккаунта?',
     signupLink: 'Регистрация',
     errors: {
-      invalidCredentials: 'Ошибка авторизации: неверное имя пользователя или пароль',
+      invalidCredentials: 'Неверные имя пользователя или пароль',
       failed: 'Ошибка авторизации: не удалось войти, попробуйте ещё раз',
       serverUnavailable: 'Ошибка авторизации: сервер недоступен, попробуйте позже',
     },
@@ -39,18 +39,15 @@ const ru = {
     usernamePlaceholder: 'Введите имя пользователя',
     password: 'Пароль',
     passwordPlaceholder: 'Введите пароль',
-    passwordConfirm: 'Подтверждение пароля',
+    passwordConfirm: 'Подтвердите пароль',
     passwordConfirmPlaceholder: 'Повторите пароль',
     submit: 'Зарегистрироваться',
     hasAccount: 'Уже есть аккаунт?',
     loginLink: 'Войти',
     validation: {
-      usernameRequired: 'Имя пользователя обязательно',
       usernameLength: 'От 3 до 20 символов',
-      passwordRequired: 'Пароль обязателен',
-      passwordLength: 'Пароль должен содержать не менее 6 символов',
-      passwordConfirmRequired: 'Подтвердите пароль',
-      passwordMismatch: 'Пароли не совпадают',
+      passwordLength: 'Не менее 6 символов',
+      passwordMismatch: 'Пароли должны совпадать',
     },
     errors: {
       userExists: 'Пользователь с таким именем уже существует',
@@ -60,7 +57,7 @@ const ru = {
   },
   channels: {
     title: 'Каналы',
-    add: 'Добавить канал',
+    add: '+',
     loadError: 'Не удалось загрузить каналы',
     manage: 'Управление каналом',
     rename: 'Переименовать',
@@ -78,7 +75,7 @@ const ru = {
     },
     renameModal: {
       title: 'Переименовать канал',
-      label: 'Новое имя канала',
+      label: 'Имя канала',
       submit: 'Переименовать',
       error: 'Не удалось переименовать канал. Проверьте подключение к сети и попробуйте ещё раз.',
     },

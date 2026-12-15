@@ -19,7 +19,7 @@ import { useSendMessage } from '../api/mutations.js';
 import ChannelsList from '../components/ChannelsList.jsx';
 import Header from '../components/Header.jsx';
 import useChatSocket from '../hooks/useChatSocket.js';
-import useUiStore from '../store/uiStore.js';
+import { useUiStore } from '../store/uiStore.js';
 import censorText from '../utils/profanity.js';
 
 const HomePage = ({ socket }) => {

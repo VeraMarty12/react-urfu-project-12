@@ -2,7 +2,7 @@ import { Anchor, Box, Button } from '@mantine/core';
 import { useQueryClient } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
 import { Link, useNavigate } from 'react-router-dom';
-import useAuthStore from '../store/authStore.js';
+import { useAuthStore } from '../store/authStore.js';
 
 // Общий хедер приложения: ссылка на главную и кнопка выхода
 // её видят только авторизованные пользователи.

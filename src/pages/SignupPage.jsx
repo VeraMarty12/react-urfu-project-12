@@ -5,7 +5,7 @@ import {
 import { useForm } from '@mantine/form';
 import { useTranslation } from 'react-i18next';
 import { Link, useNavigate } from 'react-router-dom';
-import useAuthStore from '../store/authStore.js';
+import { useAuthStore } from '../store/authStore.js';
 
 const SignupPage = () => {
   const { t } = useTranslation();
@@ -23,28 +23,19 @@ const SignupPage = () => {
     validate: {
       username: (value) => {
         const name = value.trim();
-        if (!name) {
-          return t('signup.validation.usernameRequired');
-        }
         if (name.length < 3 || name.length > 20) {
           return t('signup.validation.usernameLength');
         }
         return null;
       },
       password: (value) => {
-        if (!value) {
-          return t('signup.validation.passwordRequired');
-        }
         if (value.length < 6) {
           return t('signup.validation.passwordLength');
         }
         return null;
       },
       passwordConfirm: (value, values) => {
-        if (!value) {
-          return t('signup.validation.passwordConfirmRequired');
-        }
-        if (value !== values.password) {
+        if (!value || value !== values.password) {
           return t('signup.validation.passwordMismatch');
         }
         return null;

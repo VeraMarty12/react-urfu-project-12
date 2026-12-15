@@ -1,10 +1,16 @@
-import { create } from 'zustand';
+import { createContext, useContext } from 'react';
+import { create, useStore } from 'zustand';
 
 // Состояние интерфейса: серверными данными (каналы, сообщения) управляет
 // TanStack Query, а здесь живёт только то, что выбрал пользователь.
-const useUiStore = create((set) => ({
+export const UiStoreContext = createContext(null);
+
+export const createUiStore = () => create((set) => ({
   currentChannelId: null,
   setCurrentChannelId: (currentChannelId) => set({ currentChannelId }),
 }));
 
-export default useUiStore;
+export const useUiStore = (selector) => {
+  const store = useContext(UiStoreContext);
+  return useStore(store, selector);
+};

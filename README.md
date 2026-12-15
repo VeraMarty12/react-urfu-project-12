@@ -90,15 +90,15 @@ src/utils/notifications.js        всплывающие уведомления:
 src/utils/profanity.js            фильтрация нецензурных слов (leo-profanity, словари en + ru)
 src/i18n/index.js              настройка i18next: ресурсы, локаль по умолчанию ru
 src/i18n/locales/ru.js         словарь русских текстов интерфейса
-src/store/authStore.js         хранилище авторизации (Zustand + persist в localStorage)
-src/store/uiStore.js           состояние интерфейса: текущий канал (Zustand)
+src/store/authStore.js         хранилище авторизации (Zustand + persist в localStorage): фабрика createAuthStore и контекст
+src/store/uiStore.js           состояние интерфейса: текущий канал (Zustand): фабрика createUiStore и контекст
 src/pages/HomePage.jsx      чат: панель каналов, сообщения текущего канала, форма ввода
 src/pages/LoginPage.jsx     форма входа: логин через /api/v1/login (useForm из @mantine/form)
 src/pages/SignupPage.jsx    форма регистрации через /api/v1/signup: валидация полей и обработка 409
 src/pages/NotFoundPage.jsx  страница 404
 ```
 
-`init` принимает сокет параметром, поэтому тот, кто запускает приложение, может подменить его своим — этим пользуются автоматические проверки.
+`init` принимает сокет параметром, поэтому тот, кто запускает приложение, может подменить его своим — этим пользуются автоматические проверки. Все объекты состояния (кеш запросов TanStack Query и хранилища Zustand) создаются внутри `init` и передаются компонентам через контекст, а не на уровне модуля — так один запуск приложения не тащит состояние в следующий.
 
 ## Сбор ошибок
 

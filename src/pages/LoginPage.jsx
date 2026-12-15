@@ -5,7 +5,7 @@ import {
 import { useForm } from '@mantine/form';
 import { useTranslation } from 'react-i18next';
 import { Link, useNavigate } from 'react-router-dom';
-import useAuthStore from '../store/authStore.js';
+import { useAuthStore } from '../store/authStore.js';
 
 const LoginPage = () => {
   const { t } = useTranslation();

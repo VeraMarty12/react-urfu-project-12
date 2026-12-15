@@ -1,6 +1,6 @@
 import { useQuery } from '@tanstack/react-query';
 import request from './request.js';
-import useAuthStore from '../store/authStore.js';
+import { useAuthStore } from '../store/authStore.js';
 
 export const useChannelsQuery = () => {
   const token = useAuthStore((state) => state.token);

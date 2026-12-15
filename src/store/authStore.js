@@ -1,9 +1,13 @@
-import { create } from 'zustand';
+import { createContext, useContext } from 'react';
+import { create, useStore } from 'zustand';
 import { persist } from 'zustand/middleware';
 
-// Данные авторизации живут в отдельном хранилище и переживают перезагрузку
-// страницы: persist сохраняет токен в localStorage.
-const useAuthStore = create(
+// Хранилище создаётся при каждом запуске приложения (внутри init) и передаётся
+// компонентам через контекст: так состояние одного запуска не переживает
+// следующий — ни в памяти модуля, ни в тестах.
+export const AuthStoreContext = createContext(null);
+
+export const createAuthStore = () => create(
   persist(
     (set) => ({
       token: null,
@@ -18,4 +22,7 @@ const useAuthStore = create(
   ),
 );
 
-export default useAuthStore;
+export const useAuthStore = (selector) => {
+  const store = useContext(AuthStoreContext);
+  return useStore(store, selector);
+};
