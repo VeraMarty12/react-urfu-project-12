@@ -71,6 +71,8 @@ src/init.jsx            собирает приложение (MantineProvider +
 src/App.jsx             маршруты: / — чат (только с токеном), /login — вход, * — 404
 src/api/request.js             обёртка над fetch: JSON, Authorization: Bearer <токен>
 src/api/queries.js             запросы TanStack Query: каналы и сообщения
+src/api/mutations.js           отправка сообщения (useMutation + оптимистичное обновление)
+src/hooks/useChatSocket.js     подписка на newMessage, статус соединения, дозагрузка после реконнекта
 src/components/ProtectedRoute.jsx  пускает на защищённую страницу только при наличии токена
 src/store/authStore.js         хранилище авторизации (Zustand + persist в localStorage)
 src/store/uiStore.js           состояние интерфейса: текущий канал (Zustand)
