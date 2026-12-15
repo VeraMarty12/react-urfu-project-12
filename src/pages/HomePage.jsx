@@ -20,6 +20,7 @@ import ChannelsList from '../components/ChannelsList.jsx';
 import Header from '../components/Header.jsx';
 import useChatSocket from '../hooks/useChatSocket.js';
 import useUiStore from '../store/uiStore.js';
+import censorText from '../utils/profanity.js';
 
 const HomePage = ({ socket }) => {
   const { t } = useTranslation();
@@ -67,7 +68,9 @@ const HomePage = ({ socket }) => {
   }, [currentChannelId, currentMessages.length]);
 
   const handleSubmit = async ({ body }) => {
-    const text = body.trim();
+    // Нецензурные слова вычищаются до отправки, чтобы на сервер и другим
+    // пользователям уходил уже отфильтрованный текст (и в оптимистичном сообщении тоже).
+    const text = censorText(body.trim());
     if (!text || !currentChannelId) {
       return;
     }

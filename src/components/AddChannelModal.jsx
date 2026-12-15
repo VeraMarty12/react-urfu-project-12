@@ -7,6 +7,7 @@ import { useTranslation } from 'react-i18next';
 import { useAddChannel } from '../api/mutations.js';
 import useUiStore from '../store/uiStore.js';
 import validateChannelName from '../utils/validateChannelName.js';
+import censorText from '../utils/profanity.js';
 
 const AddChannelModal = ({ opened, onClose, channels }) => {
   const { t } = useTranslation();
@@ -34,7 +35,7 @@ const AddChannelModal = ({ opened, onClose, channels }) => {
   const handleSubmit = async ({ name }) => {
     setError(null);
     try {
-      const channel = await addChannel.mutateAsync({ name: name.trim() });
+      const channel = await addChannel.mutateAsync({ name: censorText(name.trim()) });
       // Создателя сразу переводим в новый канал.
       setCurrentChannelId(channel.id);
       onClose();

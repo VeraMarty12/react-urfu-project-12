@@ -23,6 +23,7 @@
 - TanStack Query — кеш серверных данных (каналы, сообщения)
 - Mantine и @mantine/form — компоненты и формы
 - @mantine/notifications — всплывающие уведомления
+- leo-profanity — фильтрация нецензурных слов в сообщениях и именах каналов
 - Socket.IO — real-time обмен сообщениями через websockets
 - React Router — клиентский роутинг
 - i18next и react-i18next — тексты интерфейса вынесены в словарь, локаль по умолчанию — ru
@@ -84,6 +85,7 @@ src/components/RenameChannelModal.jsx  модальное окно переим�
 src/components/RemoveChannelModal.jsx  модальное окно подтверждения удаления канала
 src/utils/validateChannelName.js  правила имени канала: от 3 до 20 символов, без повторов
 src/utils/notifications.js        всплывающие уведомления: успешные операции с каналами, ошибки загрузки и соединения
+src/utils/profanity.js            фильтрация нецензурных слов (leo-profanity, словари en + ru)
 src/i18n/index.js              настройка i18next: ресурсы, локаль по умолчанию ru
 src/i18n/locales/ru.js         словарь русских текстов интерфейса
 src/store/authStore.js         хранилище авторизации (Zustand + persist в localStorage)

@@ -6,6 +6,7 @@ import { useForm } from '@mantine/form';
 import { useTranslation } from 'react-i18next';
 import { useRenameChannel } from '../api/mutations.js';
 import validateChannelName from '../utils/validateChannelName.js';
+import censorText from '../utils/profanity.js';
 
 const RenameChannelModal = ({
   opened, onClose, channel, channels,
@@ -34,7 +35,7 @@ const RenameChannelModal = ({
   const handleSubmit = async ({ name }) => {
     setError(null);
     try {
-      await renameChannel.mutateAsync({ id: channel.id, name: name.trim() });
+      await renameChannel.mutateAsync({ id: channel.id, name: censorText(name.trim()) });
       onClose();
     } catch {
       setError(t('channels.renameModal.error'));
