@@ -7,7 +7,6 @@ import {
   Center,
   Group,
   Loader,
-  NavLink,
   Stack,
   Text,
   TextInput,
@@ -16,6 +15,7 @@ import {
 import { useForm } from '@mantine/form';
 import { useChannelsQuery, useMessagesQuery } from '../api/queries.js';
 import { useSendMessage } from '../api/mutations.js';
+import ChannelsList from '../components/ChannelsList.jsx';
 import useChatSocket from '../hooks/useChatSocket.js';
 import useUiStore from '../store/uiStore.js';
 
@@ -50,7 +50,9 @@ const HomePage = ({ socket }) => {
 
     const channelExists = channels.some((channel) => channel.id === currentChannelId);
     if (!channelExists) {
-      setCurrentChannelId(channels[0].id);
+      // Канал удалён или ещё не выбран — открываем канал по умолчанию (general).
+      const defaultChannel = channels.find((channel) => channel.name === 'general') ?? channels[0];
+      setCurrentChannelId(defaultChannel.id);
     }
   }, [channels, currentChannelId, setCurrentChannelId]);
 
@@ -84,39 +86,34 @@ const HomePage = ({ socket }) => {
         </Group>
       </AppShell.Header>
 
-      <AppShell.Navbar p="md">
-        <Title order={2} size="h5" mb="sm">Каналы</Title>
-        {channelsLoading && (
-          <Center py="md">
-            <Loader size="sm" />
-          </Center>
-        )}
-        {channelsError && (
-          <Text c="red" size="sm">Не удалось загрузить каналы</Text>
-        )}
-        <Stack gap={4}>
-          {channels.map((channel) => (
-            <NavLink
-              key={channel.id}
-              component="button"
-              type="button"
-              label={`# ${channel.name}`}
-              active={channel.id === currentChannelId}
-              onClick={() => setCurrentChannelId(channel.id)}
-            />
-          ))}
-        </Stack>
+      <AppShell.Navbar
+        p="md"
+        style={{ display: 'flex', flexDirection: 'column', overflow: 'hidden' }}
+      >
+        <ChannelsList
+          channels={channels}
+          isLoading={channelsLoading}
+          isError={channelsError}
+          currentChannelId={currentChannelId}
+          onSelect={setCurrentChannelId}
+        />
       </AppShell.Navbar>
 
       <AppShell.Main>
-        <Box style={{ display: 'flex', flexDirection: 'column', height: 'calc(100vh - 56px)' }}>
+        <Box style={{
+          display: 'flex',
+          flexDirection: 'column',
+          height: 'calc(100dvh - 56px)',
+          minHeight: 0,
+        }}
+        >
           <Box px="md" py="sm" style={{ borderBottom: '1px solid var(--mantine-color-gray-3)' }}>
-            <Title order={2} size="h4">
+            <Title order={2} size="h4" style={{ overflowWrap: 'anywhere' }}>
               {currentChannel ? `# ${currentChannel.name}` : 'Чат'}
             </Title>
           </Box>
 
-          <Box p="md" style={{ flex: 1, overflowY: 'auto' }}>
+          <Box p="md" style={{ flex: 1, minHeight: 0, overflowY: 'auto', overflowX: 'hidden' }}>
             {messagesLoading && (
               <Center py="md">
                 <Loader size="sm" />
@@ -130,10 +127,16 @@ const HomePage = ({ socket }) => {
             )}
             <Stack gap="sm">
               {currentMessages.map((message) => (
-                <Box key={message.id} style={message.pending ? { opacity: 0.6 } : undefined}>
+                <Box
+                  key={message.id}
+                  style={{
+                    overflowWrap: 'anywhere',
+                    ...(message.pending ? { opacity: 0.6 } : {}),
+                  }}
+                >
                   <Text component="span" fw={700} size="sm">{message.username}:</Text>
                   {' '}
-                  <Text component="span">{message.body}</Text>
+                  <Text component="span" style={{ whiteSpace: 'pre-wrap' }}>{message.body}</Text>
                   {message.pending && (
                     <Text component="span" size="xs" c="dimmed" ml={6}>(отправляется…)</Text>
                   )}
@@ -160,7 +163,7 @@ const HomePage = ({ socket }) => {
             <form onSubmit={form.onSubmit(handleSubmit)}>
               <Group gap="sm" align="flex-end">
                 <TextInput
-                  style={{ flex: 1 }}
+                  style={{ flex: 1, minWidth: 0 }}
                   placeholder="Введите сообщение"
                   aria-label="Новое сообщение"
                   disabled={sendMessage.isPending}

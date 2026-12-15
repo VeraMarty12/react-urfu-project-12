@@ -46,3 +46,52 @@ export const useSendMessage = () => {
     },
   });
 };
+
+// Каналы. События сокета newChannel / renameChannel / removeChannel
+// приходят всем, включая автора запроса, поэтому везде проверяем
+// дубликаты по id — так кеш не разъедется с сервером.
+export const useAddChannel = () => {
+  const token = useAuthStore((state) => state.token);
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: ({ name }) => request('POST', '/channels', { token, body: { name } }),
+    onSuccess: (channel) => {
+      queryClient.setQueryData(['channels'], (old = []) => (
+        old.some((item) => item.id === channel.id) ? old : [...old, channel]
+      ));
+    },
+  });
+};
+
+export const useRenameChannel = () => {
+  const token = useAuthStore((state) => state.token);
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: ({ id, name }) => request('PATCH', `/channels/${id}`, { token, body: { name } }),
+    onSuccess: (channel) => {
+      queryClient.setQueryData(['channels'], (old = []) => (
+        old.map((item) => (item.id === channel.id ? { ...item, ...channel } : item))
+      ));
+    },
+  });
+};
+
+export const useRemoveChannel = () => {
+  const token = useAuthStore((state) => state.token);
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: ({ id }) => request('DELETE', `/channels/${id}`, { token }),
+    onSuccess: (_data, { id }) => {
+      queryClient.setQueryData(['channels'], (old = []) => (
+        old.filter((item) => item.id !== id)
+      ));
+      // Вместе с каналом сервер удаляет и его сообщения.
+      queryClient.setQueryData(['messages'], (old = []) => (
+        old.filter((message) => message.channelId !== id)
+      ));
+    },
+  });
+};

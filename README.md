@@ -19,7 +19,7 @@
 - JavaScript
 - React (хуки)
 - Vite — сборка и dev-сервер
-- Zustand — состояние интерфейса (кто вошёл, какой канал открыт, какая модалка показана)
+- Zustand — состояние интерфейса (кто вошёл, какой канал открыт)
 - TanStack Query — кеш серверных данных (каналы, сообщения)
 - Mantine и @mantine/form — компоненты и формы
 - Socket.IO — real-time обмен сообщениями через websockets
@@ -71,12 +71,17 @@ src/init.jsx            собирает приложение (MantineProvider +
 src/App.jsx             маршруты: / — чат (только с токеном), /login — вход, * — 404
 src/api/request.js             обёртка над fetch: JSON, Authorization: Bearer <токен>
 src/api/queries.js             запросы TanStack Query: каналы и сообщения
-src/api/mutations.js           отправка сообщения (useMutation + оптимистичное обновление)
-src/hooks/useChatSocket.js     подписка на newMessage, статус соединения, дозагрузка после реконнекта
+src/api/mutations.js           сообщения (useMutation + оптимистичное обновление) и каналы: создание, переименование, удаление
+src/hooks/useChatSocket.js     подписка на события сокета (сообщения и каналы), статус соединения, дозагрузка после реконнекта
 src/components/ProtectedRoute.jsx  пускает на защищённую страницу только при наличии токена
+src/components/ChannelsList.jsx    список каналов в левой панели: переключение, меню управления, кнопка добавления
+src/components/AddChannelModal.jsx     модальное окно создания канала (@mantine/form + валидация)
+src/components/RenameChannelModal.jsx  модальное окно переименования канала
+src/components/RemoveChannelModal.jsx  модальное окно подтверждения удаления канала
+src/utils/validateChannelName.js  правила имени канала: от 3 до 20 символов, без повторов
 src/store/authStore.js         хранилище авторизации (Zustand + persist в localStorage)
 src/store/uiStore.js           состояние интерфейса: текущий канал (Zustand)
-src/pages/HomePage.jsx      чат: список каналов, сообщения текущего канала, форма ввода
+src/pages/HomePage.jsx      чат: панель каналов, сообщения текущего канала, форма ввода
 src/pages/LoginPage.jsx     форма входа: логин через /api/v1/login (useForm из @mantine/form)
 src/pages/NotFoundPage.jsx  страница 404
 ```
