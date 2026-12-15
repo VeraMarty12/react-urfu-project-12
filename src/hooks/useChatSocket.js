@@ -1,5 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
+import {
+  hideConnectionErrorNotification,
+  showConnectionErrorNotification,
+  showReconnectedNotification,
+} from '../utils/notifications.js';
 
 // Слушает сокет: новые сообщения, каналы и их изменения от других
 // пользователей сразу попадают в кеш TanStack Query. После потери связи
@@ -46,19 +51,36 @@ const useChatSocket = (socket) => {
     const handleDisconnect = () => {
       wasDisconnectedRef.current = true;
       setIsConnected(false);
+      showConnectionErrorNotification();
     };
 
     const handleConnectError = () => {
       setIsConnected(false);
+      showConnectionErrorNotification();
     };
 
     const handleConnect = () => {
       setIsConnected(true);
+      hideConnectionErrorNotification();
       if (wasDisconnectedRef.current) {
         wasDisconnectedRef.current = false;
+        showReconnectedNotification();
         queryClient.invalidateQueries({ queryKey: ['messages'] });
         queryClient.invalidateQueries({ queryKey: ['channels'] });
       }
+    };
+
+    // Пропажа интернета на устройстве: сокет тоже отвалится, но браузер
+    // сообщает об этом раньше — показываем уведомление сразу.
+    const handleOffline = () => {
+      wasDisconnectedRef.current = true;
+      setIsConnected(false);
+      showConnectionErrorNotification();
+    };
+
+    const handleOnline = () => {
+      queryClient.invalidateQueries({ queryKey: ['messages'] });
+      queryClient.invalidateQueries({ queryKey: ['channels'] });
     };
 
     socket.on('newMessage', handleNewMessage);
@@ -68,6 +90,8 @@ const useChatSocket = (socket) => {
     socket.on('disconnect', handleDisconnect);
     socket.on('connect_error', handleConnectError);
     socket.on('connect', handleConnect);
+    window.addEventListener('offline', handleOffline);
+    window.addEventListener('online', handleOnline);
 
     return () => {
       socket.off('newMessage', handleNewMessage);
@@ -77,6 +101,8 @@ const useChatSocket = (socket) => {
       socket.off('disconnect', handleDisconnect);
       socket.off('connect_error', handleConnectError);
       socket.off('connect', handleConnect);
+      window.removeEventListener('offline', handleOffline);
+      window.removeEventListener('online', handleOnline);
     };
   }, [socket, queryClient]);
 

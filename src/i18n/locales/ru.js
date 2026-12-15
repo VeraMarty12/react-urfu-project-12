@@ -10,6 +10,14 @@ const ru = {
   common: {
     cancel: 'Отмена',
   },
+  notifications: {
+    channelCreated: 'Канал создан',
+    channelRenamed: 'Канал переименован',
+    channelRemoved: 'Канал удалён',
+    loadError: 'Ошибка загрузки данных',
+    connectionError: 'Ошибка соединения',
+    reconnected: 'Соединение восстановлено',
+  },
   login: {
     title: 'Вход в чат',
     username: 'Имя пользователя',
